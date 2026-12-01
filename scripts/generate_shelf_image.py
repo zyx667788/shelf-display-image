@@ -60,6 +60,11 @@ def main():
     if not key:
         fail("SHELF_IMAGE_API_KEY is not set. Export it in your shell / .env, never paste it in chat or code.")
     base = args.base_url.rstrip("/")
+    # Accept a base URL with or without a trailing /v1: the script appends
+    # /v1/images/... itself, so strip it here (2026-12-01: passing
+    # https://chatgpt.zyxapi.pp.ua/v1 built /v1/v1/images/... and got 405).
+    if base.endswith("/v1"):
+        base = base[:-3]
     headers = {"Authorization": f"Bearer {key}"}
 
     if args.image:
